@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <title>My Wallet | TMET Technologies</title>
+
+    <meta name="description" content="View your TMET Technologies wallet, available balance and wallet transactions.">
+    <meta name="keywords" content="TMET Technologies, customer wallet, deposit, withdrawal, Ghana online store">
+    <meta name="author" content="TMET Technologies">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#071B3A">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="My Wallet | TMET Technologies">
+    <meta property="og:description" content="View your TMET Technologies wallet, available balance and wallet transactions.">
+    <meta property="og:url" content="https://nartkayphilus.github.io/tmet-technologies/wallet.html">
+
+    <link rel="canonical" href="https://nartkayphilus.github.io/tmet-technologies/wallet.html">
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+    <!-- HEADER -->
+
+    <header class="site-header">
+        <div class="container header-container">
+
+            <a href="index.html" class="brand" aria-label="TMET Technologies Home">
+                <span class="brand-symbol">T</span>
+
+                <span class="brand-name">
+                    TMET
+                    <small>TECHNOLOGIES</small>
+                </span>
+            </a>
+
+            <button
+                class="menu-toggle"
+                id="menu-toggle"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="main-navigation">
+
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="main-navigation" id="main-navigation">
+                <a href="index.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="categories.html">Categories</a>
+                <a href="account.html">Account</a>
+                <a href="wallet.html" class="active" aria-current="page">Wallet</a>
+            </nav>
+
+            <div class="header-actions">
+
+                <a href="products.html" class="header-search-button" id="search-focus-button" aria-label="Search products">
+                    <span aria-hidden="true">⌕</span>
+                    Search
+                </a>
+
+                <a href="cart.html" class="cart-button">
+                    <span>My Cart</span>
+                    <span class="cart-count" id="cart-count">0</span>
+                </a>
+
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main id="main-content">
+
+
+        <!-- PAGE INTRODUCTION -->
+
+        <section class="page-hero">
+
+            <div class="container">
+
+                <span class="eyebrow">TMET CUSTOMER WALLET</span>
+
+                <h1>My Wallet</h1>
+
+                <p>
+                    Manage your TMET wallet balance, add funds or
+                    withdraw to your Mobile Money or bank account.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- WALLET DASHBOARD -->
+
+        <section class="wallet-section">
+
+            <div class="container">
+
+                <div class="wallet-dashboard">
+
+
+                    <!-- BALANCE CARD -->
+                    <div class="wallet-balance-card">
+
+                        <h2>Available Wallet Balance</h2>
+
+                        <div class="balance-amount" id="wallet-balance">
+                            GHS 0.00
+                        </div>
+
+                        <div class="wallet-balance-footer">
+                            <span>TMET CUSTOMER WALLET</span>
+                            <span>Ghana Cedis (GHS)</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- WALLET ACTIONS -->
+                    <div class="wallet-actions-card">
+
+                        <h3>Wallet Actions</h3>
+
+                        <p>
+                            Add funds to your wallet, or withdraw your
+                            available balance straight to your saved Mobile Money number.
+                        </p>
+
+                        <p class="wallet-momo-summary" id="wallet-momo-summary"></p>
+
+                        <div class="wallet-action-buttons">
+
+                            <button
+                                type="button"
+                                class="button button-primary"
+                                id="wallet-deposit-button">
+                                Deposit Funds
+                            </button>
+
+                            <button
+                                type="button"
+                                class="button secondary-button"
+                                id="wallet-withdraw-button">
+                                Withdraw Funds
+                            </button>
+
+                        </div>
+
+                        <small>
+                            Deposits and withdrawals will move real funds
+                            once secure payment integration is connected.
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRANSACTION HISTORY -->
+
+        <section class="section-padding">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="eyebrow">WALLET ACTIVITY</span>
+
+                    <h2>
+                        Transaction
+                        <span>History.</span>
+                    </h2>
+
+                    <p>
+                        Review your wallet deposits, withdrawals
+                        and purchases.
+                    </p>
+
+                </div>
+
+
+                <div class="wallet-history">
+
+                    <h3>Recent Transactions</h3>
+
+                    <div id="wallet-transactions">
+
+                        <p class="wallet-empty">
+                            No transactions yet. Your deposits, withdrawals
+                            and purchases will appear here.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- WALLET RULES -->
+
+        <section class="section-padding">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="eyebrow">IMPORTANT INFORMATION</span>
+
+                    <h2>
+                        How Your TMET
+                        <span>Wallet Works.</span>
+                    </h2>
+
+                    <p>
+                        Your wallet is designed to make shopping
+                        at TMET Technologies easier.
+                    </p>
+
+                </div>
+
+
+                <div class="account-benefits">
+
+                    <div class="benefit-card">
+                        <div class="card-icon" aria-hidden="true">💰</div>
+                        <h3>Deposit Funds</h3>
+                        <p>
+                            Add money to your wallet using Mobile Money,
+                            a debit/credit card or bank transfer.
+                        </p>
+                    </div>
+
+                    <div class="benefit-card">
+                        <div class="card-icon" aria-hidden="true">🛒</div>
+                        <h3>Shop With Your Balance</h3>
+                        <p>
+                            Use your available wallet balance to pay
+                            for products at checkout.
+                        </p>
+                    </div>
+
+                    <div class="benefit-card">
+                        <div class="card-icon" aria-hidden="true">🏦</div>
+                        <h3>Withdraw Funds</h3>
+                        <p>
+                            Send your available balance back to your
+                            Mobile Money wallet or bank account.
+                        </p>
+                    </div>
+
+                    <div class="benefit-card">
+                        <div class="card-icon" aria-hidden="true">🔒</div>
+                        <h3>Secure by Design</h3>
+                        <p>
+                            Every deposit and withdrawal will be verified
+                            through a secure payment provider before funds move.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CUSTOMER SUPPORT -->
+
+        <section class="contact-section section-padding">
+
+            <div class="container">
+
+                <div class="delivery-notice">
+
+                    <span class="eyebrow">WE'RE HERE TO HELP</span>
+
+                    <h2>
+                        Need Help With
+                        <span>Your Wallet?</span>
+                    </h2>
+
+                    <p>
+                        Contact our customer support team
+                        for assistance with wallet-related questions.
+                    </p>
+
+                    <a href="contact.html" class="button button-primary">
+                        Contact Support →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- DEPOSIT / WITHDRAW MODAL -->
+    <!-- Structure only for now: the form below is ready to connect to a
+         payment provider (Mobile Money, card, bank transfer and payouts).
+         Until that is wired up, submitting it only shows a notice and
+         moves no real money. -->
+
+    <div class="wallet-modal-overlay" id="wallet-modal-overlay" aria-hidden="true">
+
+        <div class="wallet-modal" role="dialog" aria-modal="true" aria-labelledby="wallet-modal-title">
+
+            <button type="button" class="wallet-modal-close" id="wallet-modal-close" aria-label="Close">
+                ×
+            </button>
+
+            <h3 id="wallet-modal-title">Deposit Funds</h3>
+
+            <p id="wallet-modal-subtitle">
+                Add money to your TMET wallet using Mobile Money,
+                card or bank transfer.
+            </p>
+
+            <form id="wallet-modal-form">
+
+                <p class="wallet-modal-warning" id="wallet-modal-warning" role="alert" hidden></p>
+
+                <div class="form-group">
+
+                    <label for="wallet-amount">Amount (GHS)</label>
+
+                    <input
+                        type="number"
+                        id="wallet-amount"
+                        name="amount"
+                        min="1"
+                        step="0.01"
+                        placeholder="Enter amount"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="wallet-method" id="wallet-method-label">
+                        Payment Method
+                    </label>
+
+                    <select id="wallet-method" name="method">
+                        <option value="momo">Mobile Money</option>
+                        <option value="card">Debit / Credit Card</option>
+                        <option value="bank">Bank Transfer</option>
+                    </select>
+
+                </div>
+
+
+                <div class="form-group" id="wallet-destination-group" hidden>
+
+                    <label for="wallet-destination" id="wallet-destination-label">
+                        Mobile Money Number
+                    </label>
+
+                    <input
+                        type="text"
+                        id="wallet-destination"
+                        name="destination"
+                        placeholder="Enter number or account details">
+
+                </div>
+
+
+                <button type="submit" class="button button-primary" id="wallet-modal-submit">
+                    Continue
+                </button>
+
+                <small>
+                    Payments are not yet connected. No real funds
+                    will move until a payment provider is set up.
+                </small>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- FIXED BOTTOM NAVIGATION -->
+    <!-- IMPORTANT: Keep this navigation on every website page. -->
+
+    <nav class="bottom-navigation" aria-label="Main navigation">
+
+        <a href="index.html" class="bottom-nav-item">
+            <span class="bottom-nav-icon" aria-hidden="true">⌂</span>
+            <span>Home</span>
+        </a>
+
+        <a href="products.html" class="bottom-nav-item">
+            <span class="bottom-nav-icon" aria-hidden="true">▣</span>
+            <span>Products</span>
+        </a>
+
+        <a href="categories.html" class="bottom-nav-item">
+            <span class="bottom-nav-icon" aria-hidden="true">▦</span>
+            <span>Categories</span>
+        </a>
+
+        <a href="account.html" class="bottom-nav-item">
+            <span class="bottom-nav-icon" aria-hidden="true">♙</span>
+            <span>Account</span>
+        </a>
+
+        <a href="wallet.html" class="bottom-nav-item active" aria-current="page">
+            <span class="bottom-nav-icon" aria-hidden="true">₵</span>
+            <span>Wallet</span>
+        </a>
+
+    </nav>
+
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-container">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="brand">
+                    <span class="brand-symbol">T</span>
+
+                    <span class="brand-name">
+                        TMET
+                        <small>TECHNOLOGIES</small>
+                    </span>
+                </a>
+
+                <p>
+                    Your online destination for computers,
+                    phones, accessories, ICT equipment,
+                    books and more.
+                </p>
+
+                <p class="footer-location">
+                    <strong>Accra, Ghana</strong><br>
+                    A 100% online store. Orders are handled online and
+                    delivered across Ghana. We confirm your delivery time
+                    after you order.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Explore</h3>
+
+                <a href="index.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="categories.html">Categories</a>
+                <a href="cart.html">Shopping Cart</a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Customer Services</h3>
+
+                <a href="account.html">My Account</a>
+                <a href="wallet.html">Shopping Wallet</a>
+                <a href="checkout.html">Checkout</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="security.html">Safety &amp; Scam Alert</a>
+                <a href="admin.html">Admin Login</a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Business</h3>
+
+                <a href="products.html">Our Store</a>
+                <a href="contact.html">Business Enquiries</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <div class="container">
+
+                <p>
+                    © <span id="current-year">2026</span>
+                    TMET Technologies. All rights reserved.
+                </p>
+
+                <p>
+                    Technology. Products. Possibilities.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
